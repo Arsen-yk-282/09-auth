@@ -32,7 +32,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+export default function RootLayout({
+  children,
+  modal,
+}: Readonly<{ children: ReactNode; modal: ReactNode }>) {
   return (
     <html lang="en">
       <body className={roboto.variable}>
@@ -40,6 +43,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           <AuthProvider>
             <Header />
             {children}
+            {modal}
             <Footer />
           </AuthProvider>
         </TanStackProvider>
