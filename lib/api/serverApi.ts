@@ -1,3 +1,4 @@
+import type { AxiosResponse } from 'axios';
 import { cookies } from 'next/headers';
 import { api } from './api';
 import type { CreateNotePayload, Note, NoteTag } from '@/types/note';
@@ -52,33 +53,22 @@ export async function fetchNoteById(id: string, cookieHeader?: string): Promise<
   return data;
 }
 
-export async function getMe(cookieHeader?: string): Promise<User> {
-  const cookie = await resolveCookieHeader(cookieHeader);
+export async function getMe(
+  cookieStore: ReturnType<typeof cookies> = cookies(),
+): Promise<User> {
+  const resolvedCookieStore = await cookieStore;
   const { data } = await api.get<User>('/users/me', {
-    headers: { Cookie: cookie },
+    headers: { Cookie: resolvedCookieStore.toString() },
   });
   return data;
 }
 
-export interface SessionCheckResult {
-  success: boolean;
-  setCookies: string[];
-}
-
-export async function checkSession(cookieHeader: string): Promise<SessionCheckResult> {
-  try {
-    const { data, headers } = await api.get<{ success?: boolean }>('/auth/session', {
-      headers: { Cookie: cookieHeader },
-    });
-    const rawSetCookie = headers['set-cookie'];
-    return {
-      // The backend returns a user object for a valid session and an empty body otherwise.
-      success: Boolean(data && (data.success === true || Object.keys(data).length > 0)),
-      setCookies: Array.isArray(rawSetCookie) ? rawSetCookie : rawSetCookie ? [rawSetCookie] : [],
-    };
-  } catch {
-    return { success: false, setCookies: [] };
-  }
+export async function checkSession(
+  cookieHeader: string,
+): Promise<AxiosResponse<{ success: boolean }>> {
+  return api.get<{ success: boolean }>('/auth/session', {
+    headers: { Cookie: cookieHeader },
+  });
 }
 
 export type ServerCreateNotePayload = CreateNotePayload;
