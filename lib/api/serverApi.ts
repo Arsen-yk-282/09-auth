@@ -72,7 +72,8 @@ export async function checkSession(cookieHeader: string): Promise<SessionCheckRe
     });
     const rawSetCookie = headers['set-cookie'];
     return {
-      success: Boolean(data?.success),
+      // The backend returns a user object for a valid session and an empty body otherwise.
+      success: Boolean(data && (data.success === true || Object.keys(data).length > 0)),
       setCookies: Array.isArray(rawSetCookie) ? rawSetCookie : rawSetCookie ? [rawSetCookie] : [],
     };
   } catch {
