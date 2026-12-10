@@ -25,7 +25,8 @@ function normalizeNotes(data: NotesPayload): FetchNotesResponse {
 
 async function resolveCookieHeader(cookieHeader?: string): Promise<string> {
   if (cookieHeader !== undefined) return cookieHeader;
-  return (await cookies()).toString();
+  const cookieStore = await cookies();
+  return cookieStore.toString();
 }
 
 export async function fetchNotes(
@@ -53,21 +54,20 @@ export async function fetchNoteById(id: string, cookieHeader?: string): Promise<
   return data;
 }
 
-export async function getMe(
-  cookieStore: ReturnType<typeof cookies> = cookies(),
-): Promise<User> {
-  const resolvedCookieStore = await cookieStore;
+export async function getMe(cookieHeader?: string): Promise<User> {
+  const cookie = await resolveCookieHeader(cookieHeader);
   const { data } = await api.get<User>('/users/me', {
-    headers: { Cookie: resolvedCookieStore.toString() },
+    headers: { Cookie: cookie },
   });
   return data;
 }
 
 export async function checkSession(
-  cookieHeader: string,
+  cookieHeader?: string,
 ): Promise<AxiosResponse<{ success: boolean }>> {
+  const cookie = await resolveCookieHeader(cookieHeader);
   return api.get<{ success: boolean }>('/auth/session', {
-    headers: { Cookie: cookieHeader },
+    headers: { Cookie: cookie },
   });
 }
 
