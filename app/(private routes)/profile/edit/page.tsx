@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { useMutation } from '@tanstack/react-query';
 import { updateMe } from '@/lib/api/clientApi';
@@ -31,7 +31,7 @@ export default function EditProfilePage() {
 
   if (!user) return <p>Loading profile...</p>;
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError('');
     updateMutation.mutate({ username: username.trim() });
