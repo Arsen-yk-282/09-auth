@@ -24,8 +24,8 @@ export const metadata: Metadata = {
 };
 
 export default async function ProfilePage() {
-  const cookieStore = await cookies();
-  const user = await getMe(cookieStore.toString());
+  const cookieStore = cookies();
+  const user = await getMe(cookieStore);
 
   return (
     <main className={css.mainContent}>
