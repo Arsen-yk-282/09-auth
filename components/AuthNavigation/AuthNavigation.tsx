@@ -18,6 +18,8 @@ export default function AuthNavigation() {
     setIsLoggingOut(true);
     try {
       await logout();
+    } catch {
+      // Clear the local auth state even if the server session already expired.
     } finally {
       clearIsAuthenticated();
       router.push('/sign-in');
