@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { cookies } from 'next/headers';
 import { getMe } from '@/lib/api/serverApi';
 import css from './ProfilePage.module.css';
 
@@ -24,8 +23,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ProfilePage() {
-  const cookieStore = cookies();
-  const user = await getMe(cookieStore);
+  const user = await getMe();
 
   return (
     <main className={css.mainContent}>
