@@ -1,0 +1,21 @@
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.title {
+  margin: 0 0 16px;
+  color: #1a1a1a;
+  font-size: clamp(32px, 5vw, 48px);
+}
+
+.description {
+  margin: 0;
+  color: #555;
+  font-size: 18px;
+}

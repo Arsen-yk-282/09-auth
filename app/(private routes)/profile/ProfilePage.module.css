@@ -1,0 +1,9 @@
+ .mainContent { flex: 1; display: flex; justify-content: center; align-items: center; padding: 32px; }
+.profileCard { width: 100%; max-width: 500px; padding: 24px; border-radius: 12px; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.05); text-align: left; }
+.formTitle { margin: 0; color: #1a1a1a; font-size: 32px; font-weight: 700; }
+.avatarWrapper { display: flex; justify-content: center; margin-bottom: 16px; }
+.avatar { border-radius: 50%; object-fit: cover; }
+.profileInfo { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; color: #333; font-size: 18px; }
+.header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; }
+.editProfileButton { padding: 8px 16px; border-radius: 6px; background: #0d6efd; color: white; font-size: 16px; font-weight: 600; text-decoration: none; }
+.editProfileButton:hover { background: #0b5ed7; }

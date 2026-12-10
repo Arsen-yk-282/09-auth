@@ -1,0 +1,30 @@
+{
+  "name": "09-auth",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "prettier --check ."
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.90.0",
+    "axios": "^1.13.2",
+    "cookie": "^1.2.0",
+    "next": "^16.5.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-paginate": "^8.2.0",
+    "use-debounce": "^10.0.4",
+    "zustand": "^5.0.9"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@types/react-paginate": "^7.1.4",
+    "prettier": "^3.7.4",
+    "typescript": "^5.9.3"
+  }
+}
