@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
+import { api } from '../../api';
 import { parseSetCookie } from 'cookie';
 import { isAxiosError } from 'axios';
-import { api } from '../../api';
 import { logErrorResponse } from '../../_utils/utils';
 
 export async function GET() {
@@ -11,36 +11,38 @@ export async function GET() {
     const accessToken = cookieStore.get('accessToken')?.value;
     const refreshToken = cookieStore.get('refreshToken')?.value;
 
-    if (accessToken) return NextResponse.json({ success: true }, { status: 200 });
-    if (!refreshToken) return NextResponse.json({ success: false }, { status: 200 });
-
-    const apiResponse = await api.get('/auth/session', {
-      headers: { Cookie: cookieStore.toString() },
-    });
-    const setCookies = apiResponse.headers['set-cookie'] ?? [];
-
-    for (const cookieString of setCookies) {
-      const parsed = parseSetCookie(cookieString);
-      if (parsed.value) {
-        cookieStore.set(parsed.name, parsed.value, {
-          httpOnly: parsed.httpOnly,
-          secure: parsed.secure,
-          sameSite: parsed.sameSite as 'lax' | 'strict' | 'none' | undefined,
-          path: parsed.path ?? '/',
-          domain: parsed.domain,
-          expires: parsed.expires,
-          maxAge: parsed.maxAge,
-        });
-      }
+    if (accessToken) {
+      return NextResponse.json({ success: true });
     }
 
-    return NextResponse.json({ success: true }, { status: 200 });
+    if (refreshToken) {
+      const apiRes = await api.get('auth/session', {
+        headers: {
+          Cookie: cookieStore.toString(),
+        },
+      });
+
+      const setCookie = apiRes.headers['set-cookie'];
+
+      if (setCookie) {
+        const cookieArray = Array.isArray(setCookie) ? setCookie : [setCookie];
+        for (const cookieStr of cookieArray) {
+          const parsed = parseSetCookie(cookieStr);
+
+          if (parsed.value) {
+            cookieStore.set(parsed.name, parsed.value, parsed);
+          }
+        }
+        return NextResponse.json({ success: true }, { status: 200 });
+      }
+    }
+    return NextResponse.json({ success: false }, { status: 200 });
   } catch (error) {
     if (isAxiosError(error)) {
       logErrorResponse(error.response?.data);
       return NextResponse.json({ success: false }, { status: 200 });
     }
-    logErrorResponse(error);
+    logErrorResponse({ message: (error as Error).message });
     return NextResponse.json({ success: false }, { status: 200 });
   }
 }
